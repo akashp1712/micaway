@@ -448,8 +448,8 @@ seek.oninput=()=>{
 function scrollMix(){
   const box=listenTrack.getBoundingClientRect();
   if(box.bottom<=0||box.top>=innerHeight){stopMix();return}
-  const opening=Math.max(0,Math.min(1,1-box.top/(innerHeight*.9)));
-  listenCard.style.setProperty('--angle',(-77*(1-opening)**1.7)+'deg');
+  const opening=Math.max(0,Math.min(1,(.23-box.top/innerHeight)/.46));
+  listenCard.style.setProperty('--angle',(-78*(1-opening*opening*(3-2*opening)))+'deg');
   if(reducedCall.matches||!mixes[channel].paused)return;
   const travel=listenTrack.offsetHeight-listenTrack.firstElementChild.offsetHeight;
   seconds=Math.max(0,Math.min(9,-9*box.top/Math.max(1,travel)));drawMix();
