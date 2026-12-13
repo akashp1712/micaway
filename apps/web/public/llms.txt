@@ -1,6 +1,6 @@
 # MicAway
 
-> MicAway is an open-source macOS menu-bar app that mutes a call when the wearer turns away from the Mac, using supported AirPods head direction to mute writable microphone inputs. Facing the Mac brings the mic back. It does not record, transcribe, or transmit audio.
+> MicAway is a free, open-source macOS menu bar app that mutes a call when the wearer turns away from the Mac, using supported AirPods head direction to mute writable microphone inputs. Facing the Mac brings the mic back. It does not record, transcribe, or transmit audio.
 
 Official website: https://micaway.akashpanchal.com/
 Source: https://github.com/akashp1712/micaway
@@ -13,9 +13,19 @@ License: MIT
 - [Compatibility](https://micaway.akashpanchal.com/compatibility.md): supported hardware, voice apps, and app-scoping behavior
 - [Installation](https://micaway.akashpanchal.com/install.md): download, checksum, first-launch, and setup instructions
 
+## Guides
+
+- [Mac microphone and meeting guides](https://micaway.akashpanchal.com/guides)
+- [Automatically mute your Mac microphone](https://micaway.akashpanchal.com/guides/automatically-mute-microphone-mac)
+- [AirPods head tracking, calibration and motion troubleshooting](https://micaway.akashpanchal.com/guides/airpods-head-tracking)
+- [Zoom, Google Meet and Microsoft Teams setup](https://micaway.akashpanchal.com/guides/zoom-meet-teams-auto-mute)
+- [Mac tools for remote meetings](https://micaway.akashpanchal.com/guides/mac-apps-for-remote-work)
+
 ## Key facts
 
 - Current version: 0.5.4 developer preview
+- The Mac app works locally. The website separately checks public GitHub metadata for ZIP downloads. Those counts include repeat downloads and do not measure installations.
+- If motion data stops for more than 1.5 seconds, MicAway releases its mute. Use the meeting app’s own controls to stay muted.
 - Requires macOS 14 or newer
 - Universal binary for Apple silicon and Intel Macs
 - Head tracking requires AirPods with dynamic head tracking

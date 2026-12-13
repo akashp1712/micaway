@@ -8,11 +8,12 @@ const siteUrl = "https://micaway.akashpanchal.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "MicAway — Turn to answer. The call mutes.",
+  title: "MicAway — Automatically Mute Your Mac Microphone with AirPods",
   description:
-    "Turn your head away from the Mac during a call and the mic mutes. Face the Mac and it comes back. AirPods motion, local only.",
+    "MicAway is a free, open-source Mac menu bar app. Turn away to mute your microphone on calls with AirPods head tracking. Face your screen to resume.",
   alternates: {
     canonical: "/",
+    types: { "text/markdown": "/product.md", "text/plain": "/llms.txt" },
   },
   openGraph: {
     url: siteUrl,
@@ -34,10 +35,6 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
     >
-      <head>
-        <link href="/product.md" rel="alternate" type="text/markdown" />
-        <link href="/llms.txt" rel="alternate" type="text/plain" />
-      </head>
       <body
         className="min-h-dvh bg-background text-foreground"
         suppressHydrationWarning

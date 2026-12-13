@@ -1,0 +1,206 @@
+.shell {
+  --line: #2b2c2e;
+  --accent: #77efaa;
+  --subtle: #b2b5b9;
+  min-height: 100svh;
+  padding-inline: max(6vw, (100% - 1080px) / 2);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #f6f6f7;
+  letter-spacing: -0.018em;
+  background: #050506;
+}
+.shell a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.shell a:hover {
+  color: var(--accent);
+}
+.bar,
+.bar nav,
+.brand,
+.footer {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+}
+.bar {
+  justify-content: space-between;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+.bar nav {
+  color: var(--subtle);
+}
+.brand {
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: -0.05em;
+}
+.bar svg,
+.label {
+  color: var(--accent);
+}
+.bar > a {
+  padding: 10px 17px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #050506;
+  background: #f7f7f8;
+  border-radius: 100px;
+}
+.bar > a:hover {
+  color: #050506;
+  background: var(--accent);
+}
+.intro {
+  padding: clamp(44px, 7vw, 96px) 0 clamp(36px, 5vw, 68px);
+}
+.intro h1 {
+  max-width: 23ch;
+  font-size: clamp(36px, 5.3vw, 76px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+.intro p {
+  max-width: 63ch;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.5;
+  color: #c1c4c8;
+}
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.intro .label {
+  margin-bottom: 18px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 8%;
+  align-items: start;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+.columns figure {
+  position: sticky;
+  top: 36px;
+  max-width: 356px;
+}
+.columns figcaption {
+  max-width: 32ch;
+  margin: 10px auto 0;
+  font-size: 14px;
+  color: var(--subtle);
+  text-align: center;
+}
+.body {
+  font-size: 18px;
+  line-height: 1.68;
+  color: #c7c9cd;
+}
+.body h2,
+.more {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.18;
+  color: white;
+  letter-spacing: -0.04em;
+}
+.body h2:not(:first-child) {
+  margin-top: 42px;
+}
+.body > * + *,
+.body :where(li + li) {
+  margin-top: 15px;
+}
+.body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.body strong,
+.body kbd {
+  font-weight: 500;
+  color: white;
+}
+.body ol,
+.body ul {
+  padding-left: 1.35em;
+  list-style: revert;
+}
+.body li::marker {
+  color: var(--accent);
+}
+.more {
+  margin: 76px 0 28px;
+}
+.list li {
+  border-top: 1px solid var(--line);
+}
+.list a {
+  display: grid;
+  grid-template-columns: 17% 1fr auto;
+  gap: 15px;
+  align-items: center;
+  padding: 26px 0;
+  font-size: clamp(19px, 2vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.footer {
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 35px 0 52px;
+  color: var(--subtle);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 740px) {
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-top: 32px;
+  }
+  .columns figure {
+    position: static;
+    margin-inline: auto;
+  }
+  .body {
+    font-size: 17px;
+  }
+  .bar,
+  .bar nav {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .bar > a {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .intro h1 {
+    overflow-wrap: anywhere;
+  }
+  .list a {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .list .label {
+    grid-column: 1 / -1;
+  }
+  .footer {
+    font-size: 14px;
+  }
+}
