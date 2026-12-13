@@ -1,6 +1,6 @@
 # MicAway product overview
 
-Last updated: 2026-11-07
+Last updated: 2026-12-13
 
 Current version: 0.5.4 developer preview
 
@@ -14,7 +14,9 @@ License: MIT
 
 MicAway is a macOS menu-bar utility that mutes a call when the user turns away from the Mac and brings the mic back when they face it. It also works with dictation apps. It reads head direction from supported AirPods. After the user calibrates a forward position, MicAway mutes writable microphone inputs when the user turns away and restores only the inputs it muted when the user faces the Mac again.
 
-MicAway does not capture audio, perform transcription, create an account, or send analytics.
+The Mac app works locally. It does not capture audio, perform transcription, require an account or send analytics. The website separately checks GitHub for public ZIP download counts when the count comes into view.
+
+See the [Mac microphone and meeting guides](https://micaway.akashpanchal.com/guides) for setup, troubleshooting and a call test.
 
 ## The problem
 
