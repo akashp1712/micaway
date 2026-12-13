@@ -1,20 +1,24 @@
 import { NextResponse } from "next/server";
-import { getGithubReleases, zipDownloads } from "@/lib/github-releases";
+import { getServerRelease } from "@/lib/github-releases";
 
-export const revalidate = 60;
+// Cache only validated responses. A GitHub outage during build must not
+// determine whether this route is prerendered.
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  try {
-    const releases = await getGithubReleases();
-
-    return NextResponse.json({
-      downloads: zipDownloads(releases),
-      source: "github_releases",
-    });
-  } catch {
+  const release = await getServerRelease();
+  if (!release) {
     return NextResponse.json(
       { error: "GitHub download count unavailable" },
-      { status: 502 }
+      { status: 502, headers: { "Cache-Control": "no-store" } }
     );
   }
+  return NextResponse.json(
+    {
+      downloads: release.downloads,
+      source: "github_releases",
+      tag: release.tag,
+    },
+    { headers: { "Cache-Control": "public, max-age=0, s-maxage=3600" } }
+  );
 }

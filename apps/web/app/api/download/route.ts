@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
-import { getGithubReleases, latestZipUrl } from "@/lib/github-releases";
-
-const releasesPage = "https://github.com/akashp1712/micaway/releases/latest";
+import { getServerRelease } from "@/lib/github-releases";
+import { releasesPage } from "@/public/release.mjs";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  try {
-    const url = latestZipUrl(await getGithubReleases()) ?? releasesPage;
-    return NextResponse.redirect(url, 302);
-  } catch {
-    return NextResponse.redirect(releasesPage, 302);
-  }
+  const release = await getServerRelease();
+  // Let the visitor choose on GitHub if no universal build is available.
+  return NextResponse.redirect(release?.zipUrl ?? releasesPage, {
+    status: 302,
+    headers: {
+      "Cache-Control": release?.zipUrl
+        ? "public, max-age=0, s-maxage=300"
+        : "no-store",
+    },
+  });
 }
